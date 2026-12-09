@@ -87,6 +87,9 @@ function escapeMdx(line) {
 }
 const escapeText = (s) => s.replace(/[{}]/g, "\\$&").replace(/<(?=[A-Za-z/!?])/g, "&lt;");
 
+// Columns of leading whitespace, a tab counting to the next multiple of 4.
+const indentWidth = (ws) => [...ws].reduce((n, c) => (c === "\t" ? n + 4 - (n % 4) : n + 1), 0);
+
 function rewriteLinks(text, srcRel, destRel) {
   // The open fence ("```", "````", "~~~"...), or null outside a fenced block.
   // CommonMark: a block closes only on a line of the same character, at least
@@ -99,19 +102,19 @@ function rewriteLinks(text, srcRel, destRel) {
     .split("\n")
     .map((line) => {
       if (fence) {
-        const close = line.match(/^( *)(`{3,}|~{3,})\s*$/);
+        const close = line.match(/^([ \t]*)(`{3,}|~{3,})\s*$/);
         if (
           close &&
-          close[1].length <= fenceIndent + 3 &&
+          indentWidth(close[1]) <= fenceIndent + 3 &&
           close[2][0] === fence[0] &&
           close[2].length >= fence.length
         )
           fence = null;
         return line;
       }
-      const open = line.match(/^( *)(`{3,}|~{3,})/);
+      const open = line.match(/^([ \t]*)(`{3,}|~{3,})/);
       if (open) {
-        fenceIndent = open[1].length;
+        fenceIndent = indentWidth(open[1]);
         fence = open[2];
         return line;
       }
