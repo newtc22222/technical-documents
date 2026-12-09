@@ -9,7 +9,7 @@ description: "Architecture decision record 0027 of LinguFlow: A guest's progress
 # 0027 — A guest's progress can be merged into an existing account
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0027-guest-progress-merge.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0027-guest-progress-merge.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-08). The owner picked "Gộp tiến độ khách vào tài khoản" (BRAINSTORM §12.6) as the next step after the overdue sweep (ADR 0026), then accepted every choice below: the switch on by default, the member's schedule winning on a shared card, activity days summed as the guest counted them, no plan limits on merged content, and the guest's offline queue not carried over. Migration `0023_user_merges.sql`.

@@ -9,7 +9,7 @@ description: "Every LinguFlow ADR with its status, date, migration and module, a
 # Architecture decision records
 
 :::info[Synced from the repository]
-Generated from `docs/adr/README.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/README.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 One file per technical decision, numbered in the order the number was taken. Product decisions live in `docs/BRAINSTORM.md`; what is built and what is next lives in [`docs/STATUS.md`](../status.md).

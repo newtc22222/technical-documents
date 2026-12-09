@@ -9,7 +9,7 @@ description: "What LinguFlow has built, what is next per roadmap phase, provisio
 # Status
 
 :::info[Synced from the repository]
-Generated from `docs/STATUS.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/STATUS.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 What is built, what is in progress and what is next, against the roadmap in `BRAINSTORM.md` §9. Technical decisions: [ADR index](./adr/index.md). Production: `v1.0.0` on `lingu.phivo.dev` since 2026-12-09 (`DEPLOY.md`).
@@ -91,7 +91,7 @@ Choices that ADRs with the status *accepted with provisional choices* still mark
 | [0022](./adr/0022-password-reset-and-email-verification.md) | Resend as the email provider. |
 | [0022](./adr/0022-password-reset-and-email-verification.md) | Link lifetimes: reset 60 minutes, verification 24 hours. |
 | [0022](./adr/0022-password-reset-and-email-verification.md) | A Google claim of an unverified account removes its password and revokes its sessions. |
-| [0022](./adr/0022-password-reset-and-email-verification.md) | Nothing is gated on a verified email yet. |
+| [0022](./adr/0022-password-reset-and-email-verification.md) | Nothing is gated on a verified email except adding a passkey (ADR 0025). |
 | [0025](./adr/0025-passkeys.md) | Usernameless passkey sign-in only (no email-first flow; discoverable credentials required). |
 | [0025](./adr/0025-passkeys.md) | Only members with a verified email add passkeys, at most 10. |
 | [0025](./adr/0025-passkeys.md) | Adding a passkey does not ask for the password again. |

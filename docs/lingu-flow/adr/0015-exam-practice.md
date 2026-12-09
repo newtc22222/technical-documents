@@ -9,7 +9,7 @@ description: "Architecture decision record 0015 of LinguFlow: Exam practice: que
 # 0015 — Exam practice: question bank, blueprint papers, pinned attempts
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0015-exam-practice.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0015-exam-practice.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-07). Written while the owner was away; the owner accepted the choices marked *(provisional)* below on 2026-12-07. They stay marked so later changes know which were defaults rather than requirements. Numbered 0015 / migration 0013 because 0012/0010 belong to the outbox consumers work, 0013/0011 are reserved by the learning line and 0014/0012 is the library.

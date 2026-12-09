@@ -9,7 +9,7 @@ description: "Architecture decision record 0020 of LinguFlow: AI grading of writ
 # 0020 — AI grading of written answers
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0020-ai-writing-grading.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0020-ai-writing-grading.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-07). The owner chose this as the next P2 step and confirmed the choices below the same day: the sitter pays, Free gets one free grading a week, the overall band is the snapped mean, Opus 5.5 stays the default model for now. Migration 0018.

@@ -9,7 +9,7 @@ description: "Architecture decision record 0025 of LinguFlow: Passkeys (WebAuthn
 # 0025 — Passkeys (WebAuthn) as a second sign-in method
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0025-passkeys.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0025-passkeys.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted with provisional choices (2026-12-08). The owner picked this feature and asked threads to continue on the recommended options; every choice marked *(provisional)* is listed for review. Migration 0022.

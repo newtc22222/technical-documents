@@ -9,7 +9,7 @@ description: "Architecture decision record 0029 of LinguFlow: Deployment: API an
 # 0029 — Deployment: API and worker on the shared VPS, web on Vercel, releases from tags
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0029-deployment-vps-and-vercel.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0029-deployment-vps-and-vercel.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-09). The owner's deploy brief (`docs/claude/prompts/03-*`) and their Phase 0 choices. Operations manual: `docs/DEPLOY.md`. In production since 2026-12-09 (`v1.0.0`; the old app was replaced on `lingu.phivo.dev` the same day, see `docs/DEPLOY.md`, *History*).

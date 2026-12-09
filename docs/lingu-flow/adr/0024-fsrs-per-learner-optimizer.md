@@ -9,7 +9,7 @@ description: "Architecture decision record 0024 of LinguFlow: Fitting FSRS to ea
 # 0024 — Fitting FSRS to each learner (`fsrs.optimize`)
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0024-fsrs-per-learner-optimizer.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0024-fsrs-per-learner-optimizer.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-08). The owner picked "Tối ưu FSRS theo người học" as the next step after games and exam XP, accepted the thresholds, the 50 000-review window and leaving existing memory states as they are, and asked for a way back to the defaults (added below). Migration `0021_fsrs_optimize.sql`.

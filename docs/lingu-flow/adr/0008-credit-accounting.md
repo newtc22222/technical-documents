@@ -9,7 +9,7 @@ description: "Architecture decision record 0008 of LinguFlow: Credit accounting:
 # 0008 — Credit accounting: snapshot accounts, held reservations, a settle sweep
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0008-credit-accounting.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0008-credit-accounting.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-07; the owner confirmed anniversary periods and no refund of monthly credits across a renewal). Numbered 0008 because 0007 is taken by the access/share-links work running in parallel.

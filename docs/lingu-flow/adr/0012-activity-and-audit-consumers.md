@@ -9,7 +9,7 @@ description: "Architecture decision record 0012 of LinguFlow: First outbox consu
 # 0012 — First outbox consumers: learner activity (streak, XP) and the audit log
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0012-activity-and-audit-consumers.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0012-activity-and-audit-consumers.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-07; the owner approved the XP rule below: 10 XP per answer, right or wrong). Numbered 0012 because the legacy import (PR #7) holds ADR 0011; the migration is `0010_activity_audit.sql`, and the parallel learning/settings work reserves migration 0011 and ADR 0013.

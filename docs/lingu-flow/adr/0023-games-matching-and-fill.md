@@ -9,7 +9,7 @@ description: "Architecture decision record 0023 of LinguFlow: Games: Matching an
 # 0023 — Games: Matching and Fill in blank on the learner's decks
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0023-games-matching-and-fill.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0023-games-matching-and-fill.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-08). The owner picked these two games as the next step after the PR queue and accepted the choices below on 2026-12-08. Migration `0020_games.sql`.

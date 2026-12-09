@@ -9,7 +9,7 @@ description: "Architecture decision record 0003 of LinguFlow: Exams are defined 
 # 0003 — Exams are defined by blueprints, not exam-type flags
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0003-blueprint-driven-exams.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0003-blueprint-driven-exams.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted

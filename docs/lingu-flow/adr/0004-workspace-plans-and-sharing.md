@@ -9,7 +9,7 @@ description: "Architecture decision record 0004 of LinguFlow: Plans on workspace
 # 0004 — Plans on workspaces, three-layer permissions
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0004-workspace-plans-and-sharing.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0004-workspace-plans-and-sharing.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted

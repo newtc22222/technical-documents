@@ -9,7 +9,7 @@ description: "The SvelteKit 3 web app: render modes, the data adapter and mock s
 # Web app (`apps/web`)
 
 :::info[Synced from the repository]
-Generated from `docs/architecture/web.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/architecture/web.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 SvelteKit 3, Svelte 5 runes, Tailwind v4, bits-ui, `@lucide/svelte`, deployed to Vercel with `@sveltejs/adapter-vercel` (functions in `sin1`). Screen specs: `docs/ui/SCREENS.md`. How screens must look and which components to use: the **`lingu-ui` skill** (`.claude/skills/lingu-ui/SKILL.md`), which this page does not repeat.
@@ -37,7 +37,7 @@ Pinned at commit `6fb0595` (v1.0.0).
 - **Same origin.** The browser always calls `/api/v1` on the web host. Locally Vite proxies it; on Vercel, `middleware.ts` rewrites `/api/*` to `LF_API_ORIGIN` and adds the proxy secret (`LF_PROXY_SECRET`) and the client IP. Missing settings answer `503`. Details: `docs/DEPLOY.md`.
 - **Generated types.** `src/lib/api/schema.d.ts` is generated from `schemas/openapi.json` by `npm run gen:api` (openapi-typescript). The server writes that file with `cargo run --bin export-openapi > schemas/openapi.json`; CI fails when either is stale. `src/lib/api/client.ts` is the typed fetch client (base `VITE_API_BASE_URL`, default `/api/v1`).
 - **Data adapter.** Screens never call `fetch` or the client directly: they use `data.<group>.<method>()` from `src/lib/data/index.ts`, typed by `types.ts`. Each call goes to the HTTP adapter (`data/http/adapter.ts`) or, when a mock switch is on, to the in-memory mock (`data/mock/`), loaded on demand so it stays out of the main bundle.
-- **Mock switches** (`mock/mode.ts`): `?mock=on` (sample data), `slow`, `error`, `empty`, `guest`, combinable (`?mock=slow,guest`); remembered for the tab; `?mock=off` clears. Use them to work on screens without a running API.
+- **Mock switches** (`mock/mode.ts`): `?mock=on` (sample data), `slow`, `error`, `empty`, `guest`, combinable (`?mock=slow,guest`); remembered for the tab; `?mock=off` clears. They replace data calls only, not sign-in: `/app` still loads the session from `GET /api/v1/me` and redirects to `/` without one, so mock mode needs the API for signing in (a guest session is enough), or a user this browser kept from an earlier session while offline. Offline review (`lib/offline/`) also calls the real API: keeping a mock deck offline fails, and held real reviews are still sent.
 
 ## Feature registry and command palette
 

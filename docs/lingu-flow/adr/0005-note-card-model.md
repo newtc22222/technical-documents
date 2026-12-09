@@ -9,7 +9,7 @@ description: "Architecture decision record 0005 of LinguFlow: Notes carry conten
 # 0005 — Notes carry content, cards carry progress
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0005-note-card-model.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0005-note-card-model.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-07)

@@ -9,7 +9,7 @@ description: "Outbox topics and payloads, consumers, job kinds and the server's 
 # Events, jobs and background loops
 
 :::info[Synced from the repository]
-Generated from `docs/architecture/events-and-jobs.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/architecture/events-and-jobs.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 Three kinds of asynchronous work run in LinguFlow, all on Postgres (ADR [0002](../adr/0002-postgres-as-queue.md)):
@@ -73,10 +73,10 @@ sequenceDiagram
   else new
     C->>DB: write consumer tables, COMMIT
   end
-  Note over J,C: error or timeout: rollback, job retried with backoff
+  Note over J,C: error or timeout: rollback, job retried with backoff up to max_attempts (10), then left failed
 ```
 
-A 5-minute backfill per consumer queues `event.<consumer>` jobs for published events the consumer has neither handled nor got a job for (from `outbox_consumers.enabled_at`, ADR [0012](../adr/0012-activity-and-audit-consumers.md)). Events published before a consumer existed are backfilled by the migration that adds it.
+A 5-minute backfill per consumer queues `event.<consumer>` jobs for published events the consumer has neither handled nor got a job for (ADR [0012](../adr/0012-activity-and-audit-consumers.md)). It scans from `outbox_consumers.enabled_at` while the consumer was enabled less than 2 days ago, otherwise only the last hour (`BACKFILL_WINDOW`, `BACKFILL_ROLLOUT` in `background.rs`); an older gap is not recovered by itself. A job that ended `failed` after its last attempt counts as a job: the backfill skips that event, and the job is requeued by hand. Events published before a consumer existed are backfilled by the migration that adds it.
 
 ## Job kinds
 
@@ -107,6 +107,6 @@ Paid jobs: `billing::service::enqueue_billable` (or `reserve`) holds the estimat
 | credit renewal scheduler | 1 h | enqueues `billing.renew_credits` |
 | FSRS scheduler | 24 h | enqueues `fsrs.optimize` for learners due a fit |
 | settle beat | 10 s | settles credit reservations; collects finished `ai.library_notes`, `ai.exam_questions`, `ai.writing_grade`, `tts.render` results; removes former staff from the library workspace |
-| overdue attempts | 60 s | closes timed attempts 60 s past their deadline, ≤ 200 per pass (ADR [0026](../adr/0026-overdue-attempt-sweep.md)) |
+| overdue attempts | 60 s | closes timed attempts 60 s past their deadline, ≤ 200 per pass, so an attempt closes up to about 2 minutes after its deadline (more under a backlog); its score follows when grading and consumers run, and an essay whose grading fails stays pending (ADR [0026](../adr/0026-overdue-attempt-sweep.md)) |
 
 Every loop is safe on several instances (`SKIP LOCKED`, advisory locks), but the in-process rate limits are not: run one API instance per environment until they move to Valkey ([`STATUS.md`](../status.md#known-technical-debt)).

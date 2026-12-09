@@ -9,7 +9,7 @@ description: "Architecture decision record 0011 of LinguFlow: One-shot import fr
 # 0011 — One-shot import from the old LinguFlow (`tools/import-legacy`)
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0011-legacy-import.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0011-legacy-import.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-07). The owner chose to keep old public decks public (public `viewer` grant, the default). Ran on production on 2026-12-09 (`tools/import-legacy/README.md`, *Production run*).

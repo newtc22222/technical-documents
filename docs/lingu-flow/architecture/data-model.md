@@ -9,7 +9,7 @@ description: "Every PostgreSQL migration, the data invariants and ER diagrams pe
 # Data model
 
 :::info[Synced from the repository]
-Generated from `docs/architecture/data-model.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/architecture/data-model.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 PostgreSQL 18 is the only source of truth, and also the job queue and the event outbox (ADR [0002](../adr/0002-postgres-as-queue.md)). The schema is the SQLx migrations in `migrations/`: applied by the server when `RUN_MIGRATIONS=true` (local), by `/migrate` in deployed environments (`docs/DEPLOY.md`) and by CI. Migrations are never edited after merge and never rolled back, so each must work with the previous release's code. Which module owns which table: [`modules.md`](./modules.md).
@@ -47,7 +47,7 @@ Pinned at commit `6fb0595` (v1.0.0, schema version 24).
 
 ## Data invariants
 
-- **Versions are immutable.** `note_versions`, `deck_versions`, `question_versions`, `stimulus_versions`, `blueprint_versions`: an edit inserts the next version and moves `current_version_id`; nothing updates a version row. History pins version ids: `review_logs.note_version_id`, `attempt_items.question_version_id` / `stimulus_version_id`, `attempts.blueprint_version_id`, `library_listings.published_version_id`, `library_installs.deck_version_id`.
+- **Versions are immutable.** `note_versions`, `deck_versions`, `question_versions`, `stimulus_versions`, `blueprint_versions`: an edit inserts the next version and moves `current_version_id` (decks are the exception: `deck_versions` are snapshots taken when a library deck is published, recorded in `library_listings.published_version_id`, and `decks` has no current-version pointer); the content of a version row is never updated (only `created_by`, which a guest merge re-points to the member, ADR 0027). History pins version ids: `review_logs.note_version_id`, `attempt_items.question_version_id` / `stimulus_version_id`, `attempts.blueprint_version_id`, `library_listings.published_version_id`, `library_installs.deck_version_id`.
 - **Answer keys** live only in `question_keys` (one per question version), read by grading code and by callers whose effective role allows `ViewAnswers`.
 - **Credits** move only through the append-only `usage_ledger` (`grant`, `purchase`, `reserve`, `commit`, `release`, `expire`); `credit_accounts` is a snapshot written in the same transaction, so `sum(usage_ledger.credits) = monthly_balance + purchased_balance`. `plans.limits` seeded in `0001` must equal `PlanCode::default_limits` (a test enforces it).
 - **Events** are written to `outbox` in the transaction of the change; `processed_events (consumer, event_id)` makes each consumer handle an event once; `outbox_consumers.enabled_at` bounds the backfill scan.
@@ -172,4 +172,4 @@ erDiagram
   decks ||--o{ game_sessions : "deck_id (no FK)"
 ```
 
-`media_assets.key` is the content hash of a script (`<sha256>.mp3`), shared by every bank that uses the same script; the file itself is in R2 or `MEDIA_DIR`.
+`media_assets.key` is `tts/<sha256>.mp3`, the content hash of a script (the public URL ends in `<sha256>.mp3`), shared by every bank that uses the same script; the file itself is in R2 or `MEDIA_DIR`.

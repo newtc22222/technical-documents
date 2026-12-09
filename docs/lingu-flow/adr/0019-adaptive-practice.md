@@ -9,7 +9,7 @@ description: "Architecture decision record 0019 of LinguFlow: Adaptive practice 
 # 0019 — Adaptive practice ("Luyện nhanh")
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0019-adaptive-practice.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0019-adaptive-practice.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted with provisional choices (2026-12-07). The owner picked this as the next P2 step; every choice marked *(provisional)* is listed for review. Migration 0017.

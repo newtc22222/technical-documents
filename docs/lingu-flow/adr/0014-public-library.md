@@ -9,7 +9,7 @@ description: "Architecture decision record 0014 of LinguFlow: Public library: cu
 # 0014 — Public library: curated decks, pinned snapshots, reviewed AI drafts
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0014-public-library.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0014-public-library.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-07). Written while the owner was away, on the recommended options (the choices once marked provisional); the owner accepted all of them the same day. Numbered 0014 / migration 0012 because 0012/0010 belong to the outbox consumers work and 0013/0011 are reserved by the learning line.

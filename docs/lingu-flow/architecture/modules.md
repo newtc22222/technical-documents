@@ -9,7 +9,7 @@ description: "Every module of the Rust core API: tables, events, jobs, guest mer
 # Server modules
 
 :::info[Synced from the repository]
-Generated from `docs/architecture/modules.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/architecture/modules.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 The core API is one Rust binary (`crates/server`); every domain module lives in `crates/server/src/modules/` and follows `api` (handlers, `#[utoipa::path]`) → `service` (owns the transaction) → `repo` (SQL). A module reaches another one only through its `service` (or a published event), never through its tables. Rules for adding a module: `CLAUDE.md`.
@@ -89,7 +89,7 @@ Accounts (member, guest), email + password (Argon2id; bcrypt only for imported a
 
 ## access
 
-Every shareable thing (deck, bank, blueprint) is a `resources` row in a workspace. Access resolves platform role → workspace role → grants into `effective_access`, kept in sync in the same transaction as each change (ADR 0007). Also owns hiding (`resources.hidden_*`), written only through `set_hidden` (ADR 0028).
+Every shareable thing (deck, bank, blueprint) is a `resources` row in a workspace. Access resolves platform role → workspace role → user and workspace grants into `effective_access`, rebuilt in the same transaction as each change (ADR 0007); `public` grants are not cached and are read alongside that row on each check. Also owns hiding (`resources.hidden_*`), written only through `set_hidden` (ADR 0028).
 
 - **Owns:** `resources` (including `hidden_at`, `hidden_reason`, `hidden_note`), `resource_grants`, `share_links`, `effective_access`; SQL functions `access_role_rank`, `access_implied_role`.
 - **Publishes:** `access.grant_changed`, `access.settings_changed`, `access.share_link_created`, `access.share_link_revoked`, `access.share_link_joined`.
@@ -268,7 +268,7 @@ The Python worker (`workers/ai/src/lingu_worker/`) has no HTTP surface: it claim
 | `tts.render` | `tts.py` | Google Cloud TTS (`GOOGLE_TTS_API_KEY`, `TTS_VOICES`); file to R2 (`MEDIA_S3_*`) or `MEDIA_DIR` | `tts {chars, cached}` |
 
 - **Idempotency:** a job may run twice. A claim is leased for 120 s and renewed every 40 s while the handler runs; a result is written only while the worker still owns the lease. `tts.render` finds an existing file and reports `cached`.
-- **Without keys:** the worker starts, and logs a warning when `ANTHROPIC_API_KEY` is absent from the environment (an empty value, as in `.env.example`, logs none); AI jobs then fail and the server releases their credits. The same holds for `GOOGLE_TTS_API_KEY` and `tts.render`.
+- **Without keys:** the worker starts, and logs a warning when `ANTHROPIC_API_KEY` is absent from the environment (an empty value, as in `.env.example`, logs none); AI jobs then fail and the server releases their credits. A missing `GOOGLE_TTS_API_KEY` logs nothing at startup: each `tts.render` job fails with that message and its credits are released. TTS also needs `MEDIA_S3_BUCKET` or `MEDIA_DIR` to store the file, else the job fails with `set MEDIA_S3_BUCKET or MEDIA_DIR`.
 - **Health:** `health.py` touches `WORKER_ALIVE_FILE` (default `/tmp/lingu-worker.alive`); the container check fails when it is older than 120 s.
 
 ## tools/import-legacy

@@ -9,7 +9,7 @@ description: "Architecture decision record 0009 of LinguFlow: Outbox relay: even
 # 0009 — Outbox relay: events become per-consumer jobs
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0009-outbox-relay.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0009-outbox-relay.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-07; the owner accepted the design: unordered events, empty consumer registry for now, retention as a follow-up). Numbered 0009; the FSRS/study work running in parallel takes ADR 0010 and migration 0009.

@@ -9,7 +9,7 @@ description: "Architecture decision record 0022 of LinguFlow: Forgot password an
 # 0022 — Forgot password and email verification
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0022-password-reset-and-email-verification.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0022-password-reset-and-email-verification.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted with provisional choices (2026-12-07). The owner asked for this feature and to continue on the recommended options; every choice marked *(provisional)* is listed for review. Migration 0019.

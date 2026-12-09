@@ -9,7 +9,7 @@ description: "Architecture decision record 0002 of LinguFlow: Postgres as the fi
 # 0002 — Postgres as the first job queue
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0002-postgres-as-queue.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0002-postgres-as-queue.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted

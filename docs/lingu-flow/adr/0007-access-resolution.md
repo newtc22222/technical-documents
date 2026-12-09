@@ -9,7 +9,7 @@ description: "Architecture decision record 0007 of LinguFlow: Resolving access: 
 # 0007 — Resolving access: effective_access, link joins, who may grant what
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0007-access-resolution.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0007-access-resolution.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-07). The owner confirmed the four product points (guest joins, `confirmRights`, workspace grant counts once, managers change flags); they are recorded in BRAINSTORM §10.

@@ -9,7 +9,7 @@ description: "Architecture decision record 0010 of LinguFlow: Flashcard study: F
 # 0010 — Flashcard study: FSRS-7 on the server, per-user card state, append-only review log
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0010-fsrs-study.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0010-fsrs-study.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-07; the owner approved the defaults below: 20 new cards/day, daily goal 20, retention 0.9, "again" ≤ 10 minutes, one new card per note per day, a streak day = at least one review). Numbered 0010 because 0009 is taken by the outbox relay work running in parallel; the migration is `0009_learning.sql`.

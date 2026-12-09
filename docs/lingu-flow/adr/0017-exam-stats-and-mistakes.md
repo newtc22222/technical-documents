@@ -9,7 +9,7 @@ description: "Architecture decision record 0017 of LinguFlow: Exam statistics an
 # 0017 — Exam statistics and the mistake notebook
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0017-exam-stats-and-mistakes.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0017-exam-stats-and-mistakes.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted with provisional choices (2026-12-07). The owner asked to continue on the recommended options; every choice marked *(provisional)* is listed for review. Migration 0015.

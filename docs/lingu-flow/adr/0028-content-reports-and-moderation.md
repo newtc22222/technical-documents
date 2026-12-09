@@ -9,7 +9,7 @@ description: "Architecture decision record 0028 of LinguFlow: Content reports, h
 # 0028 — Content reports, hiding and the moderation queue
 
 :::info[Synced from the repository]
-Generated from `docs/adr/0028-content-reports-and-moderation.md` in the LinguFlow repository at commit `37f3c9a` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
+Generated from `docs/adr/0028-content-reports-and-moderation.md` in the LinguFlow repository at commit `97b2fb3` by `scripts/sync-lingu-next.mjs`. Edit the source, not this page.
 :::
 
 **Status:** accepted (2026-12-08). Next step in the plan after the legal pages (BRAINSTORM §11.2–11.3). Migration `0024_moderation.sql`. The owner accepted every choice marked *(accepted)* on 2026-12-08.
