@@ -88,15 +88,23 @@ function escapeMdx(line) {
 const escapeText = (s) => s.replace(/[{}]/g, "\\$&").replace(/<(?=[A-Za-z/!?])/g, "&lt;");
 
 function rewriteLinks(text, srcRel, destRel) {
-  let fenced = false;
+  // The open fence ("```", "````", "~~~"...), or null outside a fenced block.
+  // CommonMark: a block closes only on a line of the same character, at least
+  // as long, with nothing but whitespace after it.
+  let fence = null;
   return text
     .split("\n")
     .map((line) => {
-      if (/^\s*(```|~~~)/.test(line)) {
-        fenced = !fenced;
+      if (fence) {
+        const close = line.match(/^ {0,3}(`{3,}|~{3,})\s*$/);
+        if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null;
         return line;
       }
-      if (fenced) return line;
+      const open = line.match(/^ {0,3}(`{3,}|~{3,})/);
+      if (open) {
+        fence = open[1];
+        return line;
+      }
       const code = [...line.matchAll(CODE_SPAN)].map((m) => [m.index, m.index + m[0].length]);
       const linked = line.replace(LINK, (whole, bang, label, target, offset) => {
         if (bang || code.some(([a, b]) => offset > a && offset < b)) return whole;
