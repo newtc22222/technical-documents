@@ -389,19 +389,19 @@
     "message": "Bản phát hành"
   },
   "homepage.linguFlow.summary": {
-    "message": "Luyện thi HSK, JLPT, TOEIC và IELTS bằng bàn phím, có lặp lại ngắt quãng và trợ lý AI."
+    "message": "Học ngoại ngữ với flashcard FSRS, luyện thi theo blueprint và chia sẻ có phân quyền, xây trên Rust, SvelteKit và PostgreSQL."
+  },
+  "homepage.linguFlow.status": {
+    "message": "Trạng thái"
   },
   "homepage.linguFlow.architecture": {
     "message": "Kiến trúc"
   },
-  "homepage.linguFlow.features": {
-    "message": "Tính năng"
+  "homepage.linguFlow.decisions": {
+    "message": "Quyết định (ADR)"
   },
-  "homepage.linguFlow.operations": {
-    "message": "Vận hành & DevOps"
-  },
-  "homepage.linguFlow.releases": {
-    "message": "Bản phát hành"
+  "homepage.linguFlow.legacy": {
+    "message": "Bản v2 cũ (đã ngừng)"
   },
   "homepage.groceryStore.summary": {
     "message": "Ứng dụng POS bán hàng tạp hóa và tuân thủ thuế Việt Nam chuẩn WCAG AAA, xây dựng với Go 1.23, Angular 19, PostgreSQL 16 và Redis."

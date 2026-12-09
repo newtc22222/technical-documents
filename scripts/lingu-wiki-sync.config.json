@@ -1,5 +1,5 @@
 {
-  "docsDir": "docs/lingu-flow",
+  "docsDir": "docs/lingu-flow/legacy",
   "exclude": [
     "^_"
   ],

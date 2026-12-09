@@ -1,0 +1,68 @@
+{
+  "docsDir": "docs/lingu-flow",
+  "adr": {
+    "path": "adr"
+  },
+  "pages": {
+    "docs/STATUS.md": {
+      "path": "status.md",
+      "frontMatter": {
+        "id": "status",
+        "title": "Status",
+        "sidebar_label": "Status",
+        "sidebar_position": 1,
+        "description": "What LinguFlow has built, what is next per roadmap phase, provisional decisions and known technical debt."
+      }
+    },
+    "docs/architecture/modules.md": {
+      "path": "architecture/modules.md",
+      "frontMatter": {
+        "id": "modules",
+        "title": "Server modules",
+        "sidebar_label": "Server modules",
+        "sidebar_position": 1,
+        "description": "Every module of the Rust core API: tables, events, jobs, guest merge and endpoints; the Python worker and the legacy import tool."
+      }
+    },
+    "docs/architecture/data-model.md": {
+      "path": "architecture/data-model.md",
+      "frontMatter": {
+        "id": "data-model",
+        "title": "Data model",
+        "sidebar_label": "Data model",
+        "sidebar_position": 2,
+        "description": "Every PostgreSQL migration, the data invariants and ER diagrams per area."
+      }
+    },
+    "docs/architecture/events-and-jobs.md": {
+      "path": "architecture/events-and-jobs.md",
+      "frontMatter": {
+        "id": "events-and-jobs",
+        "title": "Events and jobs",
+        "sidebar_label": "Events and jobs",
+        "sidebar_position": 3,
+        "description": "Outbox topics and payloads, consumers, job kinds and the server's background loops."
+      }
+    },
+    "docs/architecture/web.md": {
+      "path": "architecture/web.md",
+      "frontMatter": {
+        "id": "web",
+        "title": "Web app",
+        "sidebar_label": "Web app",
+        "sidebar_position": 4,
+        "description": "The SvelteKit 3 web app: render modes, the data adapter and mock switches, the feature registry, offline review and passkeys."
+      }
+    },
+    "docs/adr/README.md": {
+      "path": "adr/index.md",
+      "frontMatter": {
+        "id": "adr-index",
+        "title": "Architecture decision records",
+        "sidebar_label": "Index",
+        "sidebar_position": 0,
+        "description": "Every LinguFlow ADR with its status, date, migration and module, and how ADRs are numbered."
+      }
+    }
+  }
+}
