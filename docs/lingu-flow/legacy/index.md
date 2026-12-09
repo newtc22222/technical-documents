@@ -1,12 +1,16 @@
 ---
-id: intro
-title: LinguFlow Documentation
+id: legacy-intro
+title: LinguFlow v2 (legacy)
 sidebar_label: Overview
 sidebar_position: 0
-description: Official technical documentation, architecture hub, and operational guide for LinguFlow.
+description: Documentation of the first LinguFlow (Vue 3 + FastAPI, up to v2.2.0), retired on 2026-12-09 and kept for history.
 ---
 
 # 🧠 LinguFlow Wiki
+
+:::caution[Retired — kept for history]
+This section documents the **first LinguFlow** (Vue 3, FastAPI, SM-2, up to `v2.2.0`). It was replaced in production on **2026-12-09** by the rewrite (Rust core API, SvelteKit web, FSRS), which now serves the same domain; accounts, decks and study progress were imported. Nothing here describes the running system: see [LinguFlow](../index.md) for the current documentation.
+:::
 
 Welcome to the **LinguFlow** official technical wiki and documentation hub.
 
