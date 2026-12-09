@@ -62,24 +62,24 @@ function useDocSets(): DocSet[] {
       summary: translate({
         id: "homepage.linguFlow.summary",
         message:
-          "Keyboard-driven practice for HSK, JLPT, TOEIC and IELTS, with spaced repetition and AI assistance.",
+          "Language learning with FSRS flashcards, blueprint-based exam practice and permissioned sharing, on Rust, SvelteKit and PostgreSQL.",
       }),
       sections: [
         {
+          label: translate({ id: "homepage.linguFlow.status", message: "Status" }),
+          to: "/docs/lingu-flow/status/",
+        },
+        {
           label: translate({ id: "homepage.linguFlow.architecture", message: "Architecture" }),
-          to: "/docs/lingu-flow/architecture/application-overview/",
+          to: "/docs/lingu-flow/architecture/modules/",
         },
         {
-          label: translate({ id: "homepage.linguFlow.features", message: "Features" }),
-          to: "/docs/lingu-flow/features/ai-features/",
+          label: translate({ id: "homepage.linguFlow.decisions", message: "Decisions (ADR)" }),
+          to: "/docs/lingu-flow/adr/",
         },
         {
-          label: translate({ id: "homepage.linguFlow.operations", message: "Operations & DevOps" }),
-          to: "/docs/lingu-flow/operations/deployment-guide/",
-        },
-        {
-          label: translate({ id: "homepage.linguFlow.releases", message: "Release notes" }),
-          to: "/docs/lingu-flow/releases/release-v1.4.0/",
+          label: translate({ id: "homepage.linguFlow.legacy", message: "Legacy v2 (retired)" }),
+          to: "/docs/lingu-flow/legacy/",
         },
       ],
     },

@@ -126,5 +126,17 @@
   "sidebar.linguFlow.category.Release Notes": {
     "message": "Bản phát hành",
     "description": "The label for category 'Release Notes' in sidebar 'linguFlow'"
+  },
+  "sidebar.linguFlow.category.legacy-architecture": {
+    "message": "Kiến trúc",
+    "description": "The label for category 'Architecture' in sidebar 'linguFlow'"
+  },
+  "sidebar.linguFlow.category.Decisions (ADR)": {
+    "message": "Quyết định (ADR)",
+    "description": "The label for category 'Decisions (ADR)' in sidebar 'linguFlow'"
+  },
+  "sidebar.linguFlow.category.Legacy (v2, retired)": {
+    "message": "Bản v2 cũ (đã ngừng)",
+    "description": "The label for category 'Legacy (v2, retired)' in sidebar 'linguFlow'"
   }
 }
