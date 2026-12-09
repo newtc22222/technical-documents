@@ -90,17 +90,18 @@ const escapeText = (s) => s.replace(/[{}]/g, "\\$&").replace(/<(?=[A-Za-z/!?])/g
 function rewriteLinks(text, srcRel, destRel) {
   // The open fence ("```", "````", "~~~"...), or null outside a fenced block.
   // CommonMark: a block closes only on a line of the same character, at least
-  // as long, with nothing but whitespace after it.
+  // as long, with nothing but whitespace after it. Any indentation is accepted:
+  // a fence inside a list item is indented by the item's width.
   let fence = null;
   return text
     .split("\n")
     .map((line) => {
       if (fence) {
-        const close = line.match(/^ {0,3}(`{3,}|~{3,})\s*$/);
+        const close = line.match(/^\s*(`{3,}|~{3,})\s*$/);
         if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null;
         return line;
       }
-      const open = line.match(/^ {0,3}(`{3,}|~{3,})/);
+      const open = line.match(/^\s*(`{3,}|~{3,})/);
       if (open) {
         fence = open[1];
         return line;
