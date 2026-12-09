@@ -90,20 +90,29 @@ const escapeText = (s) => s.replace(/[{}]/g, "\\$&").replace(/<(?=[A-Za-z/!?])/g
 function rewriteLinks(text, srcRel, destRel) {
   // The open fence ("```", "````", "~~~"...), or null outside a fenced block.
   // CommonMark: a block closes only on a line of the same character, at least
-  // as long, with nothing but whitespace after it. Any indentation is accepted:
-  // a fence inside a list item is indented by the item's width.
+  // as long, with nothing but whitespace after it. An opening fence may be
+  // indented (inside a list item); its closer may be indented at most 3 spaces
+  // more than the opener, so deeper lines stay code.
   let fence = null;
+  let fenceIndent = 0;
   return text
     .split("\n")
     .map((line) => {
       if (fence) {
-        const close = line.match(/^\s*(`{3,}|~{3,})\s*$/);
-        if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null;
+        const close = line.match(/^( *)(`{3,}|~{3,})\s*$/);
+        if (
+          close &&
+          close[1].length <= fenceIndent + 3 &&
+          close[2][0] === fence[0] &&
+          close[2].length >= fence.length
+        )
+          fence = null;
         return line;
       }
-      const open = line.match(/^\s*(`{3,}|~{3,})/);
+      const open = line.match(/^( *)(`{3,}|~{3,})/);
       if (open) {
-        fence = open[1];
+        fenceIndent = open[1].length;
+        fence = open[2];
         return line;
       }
       const code = [...line.matchAll(CODE_SPAN)].map((m) => [m.index, m.index + m[0].length]);
